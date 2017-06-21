@@ -14,7 +14,7 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 	 * @param TypoScriptFrontendController $pObj
 	 * @return void
 	 */
-	public function contentPostProcOutput(&$params, $pObj)	{
+	public function contentPostProcOutput(&$params, $pObj) {
 		$hash = $this->getHash();
 		if ($hash === '') {
 			return;

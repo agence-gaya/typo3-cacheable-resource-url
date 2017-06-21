@@ -7,12 +7,15 @@
   },
   "type": "typo3-cms-extension",
   "keywords": [
-    "static", "cache"
+    "static",
+    "cache"
   ],
   "homepage": "https://git.gaya.fr/projects/GAYA/repos/gaya-typo3-cacheable-resource-url/",
   "license": "GPL-2.0+",
   "version": "0.0.0",
   "autoload": {
-    "classmap": ["Classes"]
+    "classmap": [
+      "Classes"
+    ]
   }
 }

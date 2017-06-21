@@ -33,10 +33,8 @@ $EM_CONF['cacheable_resource_url'] = array(
 		'depends' => array(
 			'typo3' => '4.5.0-7.6.99'
 		),
-		'conflicts' => array(
-		),
-		'suggests' => array(
-		),
+		'conflicts' => array(),
+		'suggests' => array(),
 	),
 	'autoload' => array(
 		'classmap' => array('Classes'),

@@ -1,5 +1,5 @@
 <?php
-if (!defined ('TYPO3_MODE')) 	die ('Access denied.');
+if (!defined('TYPO3_MODE')) die ('Access denied.');
 
 define('CACHEABLE_RESOURCE_URL_FILEPATH', PATH_site . 'typo3temp/cacheable_resource_url_hash.txt');
 
