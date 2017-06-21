@@ -9,7 +9,7 @@
 # writing. "version" and "dependencies" must not be touched!
 ########################################################################
 
-$EM_CONF[$_EXTKEY] = array(
+$EM_CONF['cacheable_resource_url'] = array(
 	'title' => 'Cacheable resource url',
 	'description' => 'Insert a hash in the url of all the resources, and refresh this hash when the cache is cleared. This way, clients (and CDN) can cache resources forever, but will get fresh resources if the cache is cleared. Beware: URL rewriting on the webserver must be configured in consequence.',
 	'category' => 'fe',
@@ -38,5 +38,7 @@ $EM_CONF[$_EXTKEY] = array(
 		'suggests' => array(
 		),
 	),
-	'_md5_values_when_last_written' => '',
+	'autoload' => array(
+		'classmap' => array('Classes'),
+	),
 );
