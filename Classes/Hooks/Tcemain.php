@@ -1,7 +1,5 @@
 <?php
 
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-
 /**
  * @author Rémy DANIEL <contact@gaya.fr>
  */
@@ -35,23 +33,31 @@ class Tx_CacheableResourceUrl_Hooks_Tcemain {
 	private function writeHashFile($hash) {
 		$fd = fopen(CACHEABLE_RESOURCE_URL_FILEPATH . '.tmp', 'w');
 		if ($fd === FALSE) {
-			GeneralUtility::sysLog('Unable to open the temp file', 'Tx_CacheableResourceUrl_Hooks_Tcemain', GeneralUtility::SYSLOG_SEVERITY_ERROR);
+			$this->sysLog('Unable to open the temp file', 'Tx_CacheableResourceUrl_Hooks_Tcemain', GeneralUtility::SYSLOG_SEVERITY_ERROR);
 			return FALSE;
 		}
 
 		$res = fwrite($fd, $hash);
 		fclose($fd);
 		if ($res === FALSE) {
-			GeneralUtility::sysLog('Unable to write the hash in the temp file', 'Tx_CacheableResourceUrl_Hooks_Tcemain', GeneralUtility::SYSLOG_SEVERITY_ERROR);
+			$this->sysLog('Unable to write the hash in the temp file', 'Tx_CacheableResourceUrl_Hooks_Tcemain', GeneralUtility::SYSLOG_SEVERITY_ERROR);
 			return FALSE;
 		}
 
 		$res = rename(CACHEABLE_RESOURCE_URL_FILEPATH . '.tmp', CACHEABLE_RESOURCE_URL_FILEPATH);
 		if ($res === FALSE) {
-			GeneralUtility::sysLog('Unable to rename the temp file', 'Tx_CacheableResourceUrl_Hooks_Tcemain', GeneralUtility::SYSLOG_SEVERITY_ERROR);
+			$this->sysLog('Unable to rename the temp file', 'Tx_CacheableResourceUrl_Hooks_Tcemain', GeneralUtility::SYSLOG_SEVERITY_ERROR);
 			return FALSE;
 		}
 
 		return TRUE;
+	}
+
+	private function sysLog($msg, $extKey, $severity) {
+		if (version_compare(TYPO3_version, '6.2.0', '>=')) {
+			\TYPO3\CMS\Core\Utility\GeneralUtility::sysLog($msg, $extKey, $severity);
+		} else {
+			t3lib_div::sysLog($msg, $extKey, $severity);
+		}
 	}
 }

@@ -1,7 +1,5 @@
 <?php
 
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-
 /**
  * @author Rémy DANIEL <contact@gaya.fr>
  */
@@ -11,7 +9,7 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 	 * This hook will insert a hash in all resources' URLs.
 	 *
 	 * @param array $params
-	 * @param TypoScriptFrontendController $pObj
+	 * @param object $pObj
 	 * @return void
 	 */
 	public function contentPostProcOutput(&$params, $pObj) {
@@ -32,9 +30,6 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 	private function getHash() {
 		$hash = @file_get_contents(CACHEABLE_RESOURCE_URL_FILEPATH);
 		if ($hash === FALSE) {
-			if (TYPO3_DLOG) {
-				GeneralUtility::devLog('Unable to read hash from file', 'Tx_CacheableResourceUrl_Hooks_Tsfe', 2);
-			}
 			return '';
 		}
 
