@@ -13,7 +13,7 @@ class Tx_CacheableResourceUrl_Hooks_Tcemain {
 	 * @return void
 	 */
 	public function clearCachePostProc($params) {
-		if ($params['cacheCmd'] !== 'all') {
+		if (!isset($params['cacheCmd']) || $params['cacheCmd'] !== 'all') {
 			return;
 		}
 
