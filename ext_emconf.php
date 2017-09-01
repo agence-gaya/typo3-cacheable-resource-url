@@ -31,7 +31,7 @@ $EM_CONF['cacheable_resource_url'] = array(
 	'version' => '1.0.3',
 	'constraints' => array(
 		'depends' => array(
-			'typo3' => '4.5.0-7.6.99'
+			'typo3' => '4.5.0-8.7.99'
 		),
 		'conflicts' => array(),
 		'suggests' => array(),
