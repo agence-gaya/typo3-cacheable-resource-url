@@ -1,7 +1,7 @@
 Installation
 ============
 
-Open the site's .htaccess, and place this set of rules right after "RewriteBase /":
+- If Apache server : open the site's .htaccess, and place this set of rules right after "RewriteBase /":
 
 ```
 ### BEGIN EXT:cacheable_resource_url ###
@@ -12,7 +12,20 @@ RewriteRule ^fileadmin-cru-\d+\/(.*)$ fileadmin/$1
 ### END EXT:cacheable_resource_url ###
 ```
 
-In TYPO3 backend, flush "general caches".
+- If Nginx server : open the file located in "sites-available" folder and place this set of rules :
+
+```
+location ~ ^/(fileadmin-)?cru-\d+/ {
+  rewrite ^/cru-\d+/(.*)$ /$1;
+  rewrite ^/fileadmin-cru-\d+/(.*)$ /fileadmin/$1;
+  add_header Pragma public;
+  add_header Cache-Control public;
+  expires 1y;
+  try_files $uri =404;
+}
+```
+
+- In TYPO3 backend, flush "general caches".
 
 Autoloading
 ===========
