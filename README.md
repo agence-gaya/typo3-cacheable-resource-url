@@ -7,21 +7,19 @@ Installation
 ### BEGIN EXT:cacheable_resource_url ###
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^cru-\d+/(.*)$ $1 [L]
-RewriteRule ^fileadmin-cru-\d+\/(.*)$ fileadmin/$1
+RewriteRule ^/(.*)/cru-\d+/(.*)$ /$1/$2;
 ### END EXT:cacheable_resource_url ###
 ```
 
 - If Nginx server : open the file located in "sites-available" folder and place this set of rules :
 
 ```
-location ~ ^/(fileadmin-)?cru-\d+/ {
-  rewrite ^/cru-\d+/(.*)$ /$1;
-  rewrite ^/fileadmin-cru-\d+/(.*)$ /fileadmin/$1;
-  add_header Pragma public;
-  add_header Cache-Control public;
-  expires 1y;
-  try_files $uri =404;
+location ~* ^/(.*)/cru-\d+/ {
+    rewrite ^/(.*)/cru-\d+/(.*)$ /$1/$2;
+    add_header Pragma public;
+    add_header Cache-Control public;
+    expires 1y;
+    try_files $uri =404;
 }
 ```
 

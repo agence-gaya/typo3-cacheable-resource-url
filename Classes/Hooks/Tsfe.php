@@ -18,9 +18,15 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 			return;
 		}
 
-		$params['pObj']->content = preg_replace('#(typo3conf/ext/[^/]+/Resources/Public/)#', $hash . '/$1', $params['pObj']->content);
-		$params['pObj']->content = preg_replace('#(typo3temp/compressor/|typo3temp/assets/compressed/)#', $hash . '/$1', $params['pObj']->content);
-		$params['pObj']->content = preg_replace('#fileadmin/(?!_temp_|_processed_)([^/]+)/#', 'fileadmin-' . $hash . '/$1/', $params['pObj']->content);
+		$params['pObj']->content = preg_replace(
+			array(
+				'#(typo3conf)/(ext/[^/]+/Resources/Public)/#',
+				'#(typo3temp)/(compressor|assets/compressed)/#',
+				'#(fileadmin)/(?!_temp_|_processed_)([^/]+)/#',
+			),
+			'$1/' . $hash . '/$2/',
+			$params['pObj']->content
+		);
 	}
 
 	/**
