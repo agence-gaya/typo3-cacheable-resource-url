@@ -7,7 +7,7 @@ Installation
 ### BEGIN EXT:cacheable_resource_url ###
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^/(.*)/cru-\d+/(.*)$ /$1/$2;
+RewriteRule ^(.*)/cru-\d+/(.*)$ /$1/$2 [L]
 ### END EXT:cacheable_resource_url ###
 ```
 
