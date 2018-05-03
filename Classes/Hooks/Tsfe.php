@@ -18,12 +18,20 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 			return;
 		}
 
+		$patterns = array(
+			'#(typo3conf)/(ext/[^/]+/Resources/Public)/#',
+			'#(typo3temp)/(compressor|assets/compressed)/#',
+			'#(fileadmin)/(?!_temp_|_processed_)([^/]+)/#',
+		);
+
+		if (is_array($GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['Tx_CacheableResourceUrl_Hooks_Tsfe']['patterns'])) {
+			foreach ($GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['Tx_CacheableResourceUrl_Hooks_Tsfe']['patterns'] as $classRef) {
+				$patterns = \TYPO3\CMS\Core\Utility\GeneralUtility::callUserFunction($classRef, $patterns, $this);
+			}
+		}
+
 		$params['pObj']->content = preg_replace(
-			array(
-				'#(typo3conf)/(ext/[^/]+/Resources/Public)/#',
-				'#(typo3temp)/(compressor|assets/compressed)/#',
-				'#(fileadmin)/(?!_temp_|_processed_)([^/]+)/#',
-			),
+			$patterns,
 			'$1/' . $hash . '/$2/',
 			$params['pObj']->content
 		);
