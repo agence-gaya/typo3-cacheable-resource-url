@@ -32,7 +32,7 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 
 		$params['pObj']->content = preg_replace(
 			$patterns,
-			'$1/' . $hash . '/$2/',
+			'$1$2/' . $hash . '/$3/',
 			$params['pObj']->content
 		);
 	}
