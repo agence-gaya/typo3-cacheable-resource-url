@@ -31,12 +31,14 @@ $EM_CONF['cacheable_resource_url'] = array(
 	'version' => '2.0.4',
 	'constraints' => array(
 		'depends' => array(
-			'typo3' => '4.5.0-8.7.99'
+			'typo3' => '9.5.0-9.5.99'
 		),
 		'conflicts' => array(),
 		'suggests' => array(),
 	),
 	'autoload' => array(
-		'classmap' => array('Classes'),
-	),
+		'psr-4' => array(
+			'GAYA\\CacheableResourceUrl\\' => 'Classes/'
+		)
+	)
 );

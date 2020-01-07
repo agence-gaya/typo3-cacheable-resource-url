@@ -1,9 +1,13 @@
 <?php
 
+namespace GAYA\CacheableResourceUrl\Hooks;
+
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
 /**
  * @author Rémy DANIEL <contact@gaya.fr>
  */
-class Tx_CacheableResourceUrl_Hooks_Tsfe {
+class TsfeHook {
 
 	/**
 	 * This hook will insert a hash in all resources' URLs.
@@ -26,7 +30,7 @@ class Tx_CacheableResourceUrl_Hooks_Tsfe {
 
 		if (is_array($GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['Tx_CacheableResourceUrl_Hooks_Tsfe']['patterns'])) {
 			foreach ($GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['Tx_CacheableResourceUrl_Hooks_Tsfe']['patterns'] as $classRef) {
-				$patterns = \TYPO3\CMS\Core\Utility\GeneralUtility::callUserFunction($classRef, $patterns, $this);
+				$patterns = GeneralUtility::callUserFunction($classRef, $patterns, $this);
 			}
 		}
 
