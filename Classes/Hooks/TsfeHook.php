@@ -23,9 +23,9 @@ class TsfeHook {
 		}
 
 		$patterns = array(
-			'#(["\']/)(typo3conf)/(ext/[^/]+/Resources/Public)/#',
-			'#(["\']/)(typo3temp)/(compressor|assets/compressed)/#',
-			'#(["\']/)(fileadmin)/(?!_temp_|_processed_)([^/]+)/#',
+			'#(["\']|,\s*)(/typo3conf)/(ext/[^/]+/Resources/Public)/#',
+			'#(["\']|,\s*)(/typo3temp)/(compressor|assets/compressed)/#',
+			'#(["\']|,\s*)(/fileadmin)/(?!_temp_|_processed_)([^/]+)/#',
 		);
 
 		if (is_array($GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['Tx_CacheableResourceUrl_Hooks_Tsfe']['patterns'])) {
