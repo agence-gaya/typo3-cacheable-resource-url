@@ -16,5 +16,10 @@
     "psr-4": {
       "GAYA\\CacheableResourceUrl\\": "Classes/"
     }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "cacheable_resource_url"
+    }
   }
 }
