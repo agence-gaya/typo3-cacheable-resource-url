@@ -20,17 +20,17 @@ Note: you may have to adjust the protocol (http instead of https) and maybe to r
 
 ### For Nginx ###
 
-Place this set of rules into your server configuration:
+Place this set of rules into your server configuration, just before `location /`:
 
 ```
-location ~* ^/(.*)/cru-\d+/ {
-    rewrite ^/(.*)/cru-\d+/(.*)$ /$1/$2;
-    add_header Link '<$scheme://$http_host$uri>; rel="canonical"';
-    add_header Pragma public;
-    add_header Cache-Control public;
-    expires 1y;
-    try_files $uri =404;
-}
+    ### BEGIN EXT:cacheable_resource_url ###
+    location ~* ^/(.*)/cru-\d+/ {
+        rewrite ^/(.*)/cru-\d+/(.*)$ /$1/$2 break;
+        add_header Link '<$scheme://$http_host$uri>; rel="canonical"';
+        expires 1y;
+        try_files $uri =404;
+    }
+    ### END EXT:cacheable_resource_url ###
 ```
 
 Note: you may have to adjust the `$scheme` or `$http_host` inside the `Link` depending on your needs. 
