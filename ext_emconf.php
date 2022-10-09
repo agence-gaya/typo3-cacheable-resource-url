@@ -19,7 +19,7 @@ $EM_CONF['cacheable_resource_url'] = [
     ],
     'autoload' => [
         'psr-4' => [
-            'GAYA\\CacheableResourceUrl\\' => 'Classes/'
-        ]
-    ]
+            'GAYA\\CacheableResourceUrl\\' => 'Classes/',
+        ],
+    ],
 ];
