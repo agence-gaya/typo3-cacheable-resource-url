@@ -12,7 +12,5 @@ if (!defined('CACHEABLE_RESOURCE_URL_FILEPATH')) {
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['clearCachePostProc'][] =
     TcemainHook::class . '->clearCachePostProc';
 
-if (TYPO3_MODE === 'FE') {
-    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tslib/class.tslib_fe.php']['contentPostProc-output'][] =
-        TsfeHook::class . '->contentPostProcOutput';
-}
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tslib/class.tslib_fe.php']['contentPostProc-output'][] =
+    TsfeHook::class . '->contentPostProcOutput';
