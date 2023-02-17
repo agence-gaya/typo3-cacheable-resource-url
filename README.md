@@ -21,20 +21,37 @@ canonical domain name.
 
 ### For Nginx ###
 
-Place this set of rules into your server configuration, as close as possible to the top of regex location blocks, but after those about security:
+The nginx configuration needs to be separated in two parts:
+- the first one in the server block, before the .php location block, for the rewrite rule
+- the second one in each of the location blocks that serve resources, for the canonical header
 
 ```
     ### BEGIN EXT:cacheable_resource_url ###
-    location ~* ^/(.*)/cru-\d+/ {
-        rewrite ^/(.*)/cru-\d+/(.*)$ /$1/$2 break;
-        add_header Link '<$scheme://$http_host$uri>; rel="canonical"';
-        expires 1y;
-        try_files $uri =404;
+    set $add_cru_canonical 0;
+    location ~ ^/(.*)/cru-\d+/ {
+        set $add_cru_canonical 1;
+        rewrite ^/(.*)/cru-\d+/(.*)$ /$1/$2 last;
     }
     ### END EXT:cacheable_resource_url ###
 ```
 
+```
+    location / {
+        expires $map_expires;
+
+        ### BEGIN EXT:cacheable_resource_url ###
+        if ($add_cru_canonical) {
+            add_header Link '<$scheme://$http_host$uri>; rel="canonical"';
+        }
+        ### END EXT:cacheable_resource_url ###
+
+        try_files $uri $uri/ /index.php$is_args$args;
+    }
+```
+
 Note: you may have to adjust the `$scheme` or `$http_host` inside the `Link` depending on your needs.
+
+Important: you must be extremely vigilant with the nginx configuration, because it's common to introduce security issue, like open access to any php file.
 
 ## Install the extension ##
 
