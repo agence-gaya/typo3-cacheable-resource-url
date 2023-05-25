@@ -1,7 +1,10 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace GAYA\CacheableResourceUrl\Middleware;
 
+use GAYA\CacheableResourceUrl\Service\HashService;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -11,6 +14,13 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class PostProcOutputMiddleware implements MiddlewareInterface
 {
+    private HashService $hashService;
+
+    public function __construct(HashService $hashService)
+    {
+        $this->hashService = $hashService;
+    }
+
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $response = $handler->handle($request);
@@ -20,7 +30,7 @@ class PostProcOutputMiddleware implements MiddlewareInterface
 
     protected function insertCruInResponse(ResponseInterface $response): ResponseInterface
     {
-        $hash = $this->getHash();
+        $hash = $this->hashService->getHash();
         if ($hash === '') {
             return $response;
         }
@@ -44,20 +54,5 @@ class PostProcOutputMiddleware implements MiddlewareInterface
         $stream->write($content);
 
         return $response->withBody($stream);
-    }
-
-    /**
-     * Obtains the hash that will be inserted in paths.
-     *
-     * @return string Hash
-     */
-    protected function getHash(): string
-    {
-        $hash = @file_get_contents(CACHEABLE_RESOURCE_URL_FILEPATH);
-        if ($hash === false) {
-            return '';
-        }
-
-        return $hash;
     }
 }

@@ -1,0 +1,21 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  GAYA\CacheableResourceUrl\:
+    resource: '../Classes/*'
+
+  # Hooks
+  GAYA\CacheableResourceUrl\Hooks\:
+    resource: '../Classes/Hooks/*'
+    public: true
+    shared: false
+
+  # Events
+  GAYA\CacheableResourceUrl\EventListener\CacheFlushEventListener:
+    tags:
+      - name: event.listener
+        identifier: 'cacheable_resource_url/cache_flush'
+        method: 'onCacheFlush'
+        event: TYPO3\CMS\Core\Cache\Event\CacheFlushEvent
