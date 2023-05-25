@@ -2,7 +2,8 @@
   "name": "gaya/typo3-cacheable-resource-url",
   "description": "Insert a hash in the url of all the resources, and refresh this hash when the cache is cleared. This way, clients (and CDN) can cache resources forever, but will get fresh resources if the cache is cleared. Beware: URL rewriting on the webserver must be configured in consequence.",
   "require": {
-    "typo3/cms-core": "^11.5.0"
+    "typo3/cms-core": "^11.5",
+    "typo3/cms-frontend": "^11.5"
   },
   "type": "typo3-cms-extension",
   "keywords": [
@@ -20,6 +21,12 @@
   "extra": {
     "typo3/cms": {
       "extension-key": "cacheable_resource_url"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/cms-composer-installers": true,
+      "typo3/class-alias-loader": true
     }
   }
 }
