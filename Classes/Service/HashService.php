@@ -54,8 +54,11 @@ class HashService implements LoggerAwareInterface
 
         $res = rename($tmpFilePath, CACHEABLE_RESOURCE_URL_FILEPATH);
         if ($res === false) {
-            $this->logger->error(sprintf('Unable to rename the temp file %s do %s', $tmpFilePath,
-                CACHEABLE_RESOURCE_URL_FILEPATH));
+            $this->logger->error(sprintf(
+                'Unable to rename the temp file %s do %s',
+                $tmpFilePath,
+                CACHEABLE_RESOURCE_URL_FILEPATH
+            ));
 
             return false;
         }
