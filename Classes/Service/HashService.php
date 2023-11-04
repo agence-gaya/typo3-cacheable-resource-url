@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace GAYA\CacheableResourceUrl\Service;
 
 use Psr\Log\LoggerAwareInterface;

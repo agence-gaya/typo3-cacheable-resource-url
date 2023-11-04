@@ -14,11 +14,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class PostProcOutputMiddleware implements MiddlewareInterface
 {
-    private HashService $hashService;
-
-    public function __construct(HashService $hashService)
+    public function __construct(private readonly HashService $hashService)
     {
-        $this->hashService = $hashService;
     }
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface

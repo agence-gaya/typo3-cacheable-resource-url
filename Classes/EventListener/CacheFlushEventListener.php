@@ -9,11 +9,8 @@ use TYPO3\CMS\Core\Cache\Event\CacheFlushEvent;
 
 class CacheFlushEventListener
 {
-    private HashService $hashService;
-
-    public function __construct(HashService $hashService)
+    public function __construct(private readonly HashService $hashService)
     {
-        $this->hashService = $hashService;
     }
 
     public function onCacheFlush(CacheFlushEvent $cacheFlushEvent): void
@@ -28,5 +25,4 @@ class CacheFlushEventListener
 
         $this->hashService->refreshHash();
     }
-
 }

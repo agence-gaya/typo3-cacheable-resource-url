@@ -12,11 +12,8 @@ class TcemainHook implements LoggerAwareInterface
 {
     use LoggerAwareTrait;
 
-    private HashService $hashService;
-
-    public function __construct(HashService $hashService)
+    public function __construct(private readonly HashService $hashService)
     {
-        $this->hashService = $hashService;
     }
 
     /**
