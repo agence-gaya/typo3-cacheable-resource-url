@@ -5,7 +5,7 @@ Installation
 
 ### For Apache server 2.4+ ###
 
-Open the site's .htaccess, and place this set of rules right after `RewriteBase /`.
+Open the site's .htaccess, and place this set of rules right after `RewriteEngine On`.
 
 ```
     ### BEGIN EXT:cacheable_resource_url ###

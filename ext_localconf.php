@@ -3,11 +3,9 @@
 use TYPO3\CMS\Core\Core\Environment;
 use GAYA\CacheableResourceUrl\Hooks\TcemainHook;
 
-defined('TYPO3') or die();
+defined('TYPO3') || die();
 
-if (!defined('CACHEABLE_RESOURCE_URL_FILEPATH')) {
-    define('CACHEABLE_RESOURCE_URL_FILEPATH', Environment::getVarPath() . '/cacheable_resource_url/cacheable_resource_url_hash.txt');
-}
-
-$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['clearCachePostProc'][] =
-    TcemainHook::class . '->clearCachePostProc';
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations']['cacheable_resource_url']
+    ??= [];
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations']['cacheable_resource_url']['groups'] ??= ['system'];
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations']['cacheable_resource_url']['options']['defaultLifetime'] ??= 0;

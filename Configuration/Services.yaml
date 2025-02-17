@@ -6,16 +6,12 @@ services:
   GAYA\CacheableResourceUrl\:
     resource: '../Classes/*'
 
-  # Hooks
-  GAYA\CacheableResourceUrl\Hooks\:
-    resource: '../Classes/Hooks/*'
-    public: true
-    shared: false
+  # Cache DI
+  cache.cacheable_resource_url:
+    class: TYPO3\CMS\Core\Cache\Frontend\FrontendInterface
+    factory: [ '@TYPO3\CMS\Core\Cache\CacheManager', 'getCache' ]
+    arguments: [ 'cacheable_resource_url' ]
 
-  # Events
-  GAYA\CacheableResourceUrl\EventListener\CacheFlushEventListener:
-    tags:
-      - name: event.listener
-        identifier: 'cacheable_resource_url/cache_flush'
-        method: 'onCacheFlush'
-        event: TYPO3\CMS\Core\Cache\Event\CacheFlushEvent
+  GAYA\CacheableResourceUrl\Service\HashService:
+    arguments:
+      $cache: '@cache.cacheable_resource_url'
