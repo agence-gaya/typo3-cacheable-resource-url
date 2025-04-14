@@ -10,18 +10,15 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Core\EventDispatcher\EventDispatcher;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Http\Stream;
 
 class PostProcOutputMiddleware implements MiddlewareInterface
 {
     public function __construct(
         private readonly HashService $hashService,
         private readonly EventDispatcher $eventDispatcher,
-    )
-    {
-    }
+    ) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -39,7 +36,6 @@ class PostProcOutputMiddleware implements MiddlewareInterface
 
         $patterns = [
             '#(["\']|,\s*)(/_assets)/([a-z0-9]+)/#',
-            '#(["\']|,\s*)(/typo3temp)/(compressor|assets/compressed)/#',
             '#(["\']|,\s*)(/fileadmin)/(?!_temp_|_processed_)([^/]+)/#',
         ];
 
@@ -50,7 +46,7 @@ class PostProcOutputMiddleware implements MiddlewareInterface
         $content = preg_replace(
             $patterns,
             '$1$2/' . $hash . '/$3/',
-            (string)$response->getBody()
+            (string) $response->getBody()
         );
         $stream = new Stream('php://temp', 'r+');
         $stream->write($content);
