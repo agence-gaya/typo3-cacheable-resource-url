@@ -4,19 +4,16 @@ declare(strict_types=1);
 
 namespace GAYA\CacheableResourceUrl\Service;
 
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 
 class HashService
 {
-    public function __construct(private FrontendInterface $cache)
+    public function __construct(private readonly FrontendInterface $cache)
     {
     }
 
     /**
      * Refresh the hash
-     *
-     * @return void
      */
     public function refreshHash(): void
     {
