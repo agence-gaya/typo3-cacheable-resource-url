@@ -6,9 +6,7 @@ namespace GAYA\CacheableResourceUrl\Event;
 
 class ModifyPatternsEvent
 {
-    public function __construct(private array $patterns)
-    {
-    }
+    public function __construct(private array $patterns) {}
 
     public function getPatterns(): array
     {

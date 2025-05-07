@@ -8,12 +8,10 @@ use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 
 class HashService
 {
-    public function __construct(private readonly FrontendInterface $cache)
-    {
-    }
+    public function __construct(private readonly FrontendInterface $cache) {}
 
     /**
-     * Refresh the hash
+     * Refresh the hash.
      */
     public function refreshHash(): void
     {
@@ -25,7 +23,7 @@ class HashService
     }
 
     /**
-     * Return the hash that should be inserted in resources path
+     * Return the hash that should be inserted in resources path.
      *
      * @return string Hash
      */
@@ -40,7 +38,7 @@ class HashService
     }
 
     /**
-     * Write the given hash to the file
+     * Write the given hash to the file.
      *
      * @param string $hash Hash to be written
      */
