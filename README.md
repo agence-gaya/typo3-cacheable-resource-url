@@ -1,5 +1,14 @@
-Installation
-============
+# ext:cacheable-resource-url
+
+Insert a hash in the url of all the resources, and refresh this hash when the cache is cleared. This way, clients (and CDN) can cache resources forever, but will get fresh resources if the cache is cleared.
+
+Beware: URL rewriting on the webserver must be configured in consequence.
+
+## Install the extension ##
+
+```bash
+composer require gaya/typo3-cacheable-resource-url
+```
 
 ## Web server configuration ##
 
@@ -16,8 +25,7 @@ Open the site's .htaccess, and place this set of rules right after `RewriteEngin
 	### END EXT:cacheable_resource_url ###
 ```
 
-Note: you may have to adjust the protocol (http instead of https) and maybe to replace `%{HTTP_HOST}s` by your custom
-canonical domain name.
+Note: you may have to adjust the protocol (http instead of https) and maybe to replace `%{HTTP_HOST}s` by your custom canonical domain name.
 
 ### For Nginx ###
 
@@ -52,9 +60,3 @@ The nginx configuration needs to be separated in two parts:
 Note: you may have to adjust the `$scheme` or `$http_host` inside the `Link` depending on your needs.
 
 Important: you must be extremely vigilant with the nginx configuration, because it's common to introduce security issue, like open access to any php file.
-
-## Install the extension ##
-
-Download and activate the extension in TYPO3.
-
-Flush caches.
