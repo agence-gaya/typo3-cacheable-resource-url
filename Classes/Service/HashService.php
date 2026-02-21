@@ -42,7 +42,7 @@ class HashService
      *
      * @param string $hash Hash to be written
      */
-    private function writeHash(string $hash)
+    private function writeHash(string $hash): void
     {
         $this->cache->set('hash', $hash);
     }
